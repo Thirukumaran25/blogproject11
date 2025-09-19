@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Base API instance with auth token header interceptor
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:8000/v1/api/',
+  baseURL: 'https://blogproject1-anaa.onrender.com/v1/api/',
 });
 
 api.interceptors.request.use(
@@ -39,19 +39,19 @@ api.interceptors.response.use(
   }
 );
 
-// Blog posts
+
 export const getBlogPosts = () => api.get('blog_posts/');
 export const createBlogPost = (postData) => api.post('blog_posts/', postData);
 export const getBlogPost = (id) => api.get(`blog_posts/${id}/`);
 export const updateBlogPost = (id, postData) => api.put(`blog_posts/${id}/`, postData);
 export const deleteBlogPost = (id) => api.delete(`blog_posts/${id}/`);
 
-// Comments
+
 export const getComments = (postId) => api.get(`blog_posts/${postId}/comments/`);
 export const createComment = (postId, commentData) => api.post(`blog_posts/${postId}/comments/`, commentData);
 
-// Auth endpoints (note the different base URL for tokens)
-export const loginUser = (credentials) => axios.post('http://127.0.0.1:8000/api/token/', credentials);
 
-export const registerUser = (userData) => axios.post('http://127.0.0.1:8000/api/register/', userData); 
-// <-- Changed here: no `/v1/api/` for register, just `/api/register/`
+export const loginUser = (credentials) => axios.post('https://blogproject1-anaa.onrender.com/api/token/', credentials);
+
+export const registerUser = (userData) => axios.post('https://blogproject1-anaa.onrender.com/api/register/', userData); 
+
